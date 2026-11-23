@@ -71,7 +71,8 @@ need.
 
 ## Adding a guide
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers testing a guide, adding one from Wago
+[TESTING.md](TESTING.md) is the short version of testing and fixing a guide
+with Claude. [CONTRIBUTING.md](CONTRIBUTING.md) covers testing a guide, adding one from Wago
 or from an export string, and building a new one: by hand, from a
 [wowsims](https://wowsims.github.io/wotlk/) rotation with `tools/wa.py`, or
 with Claude. In short, one command

@@ -16,7 +16,8 @@ Most guides in [CATALOG.md](CATALOG.md) say `untested`. Install one with
 `/nagimport <key>` and play it on a target dummy: the opener, then about 60
 seconds of steady rotation. Then open an issue or a PR that changes its status
 (see *Status* below). "Works on my machine" is useful. "Suggests X when it
-should press Y" is better.
+should press Y" is better. [TESTING.md](TESTING.md) is the loop for testing
+and fixing a guide with Claude.
 
 ## 2. Add a published guide
 
