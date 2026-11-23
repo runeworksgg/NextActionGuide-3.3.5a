@@ -1,0 +1,8 @@
+lua/
+.DS_Store
+.idea/
+tools/.cache/
+__pycache__/
+wowsim/
+.envrc
+scratch/
