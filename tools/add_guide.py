@@ -255,10 +255,9 @@ def scan(auras, built, patched):
         out.append("missing API: " + ", ".join(apis))
     if built == "classic" and re.search(r"\bUnit(Aura|Buff|Debuff)\s*\(", code):
         out.append("reads UnitAura by slot (rank shifts it)")
-    if built == "classic" and re.search(r"select\(\s*[45]\s*,\s*Unit(Casting|Channel)Info", code):
-        out.append("reads UnitCastingInfo times by slot (one slot later here)")
-    if built == "classic" and re.search(r"select\(\s*4\s*,\s*GetSpellInfo|_\s*,\s*_\s*,\s*_\s*,\s*\w+\s*=\s*GetSpellInfo", code):
-        out.append("reads GetSpellInfo cast time from slot 4 (slot 7 here)")
+    # UnitCastingInfo and GetSpellInfo slot reads are fixed by patches/classic.lua.
+    if built == "classic" and re.search(r"select\(\s*1[1-3]\s*,\s*\.\.\.\s*\)", code):
+        out.append("reads CLEU args at Classic positions (3 earlier here)")
     if re.search(r'strsplit\(\s*"-"\s*,\s*UnitGUID', code):
         out.append("parses Classic GUIDs (hex here)")
     if len(code) > 20 * 1024:

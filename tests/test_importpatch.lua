@@ -57,6 +57,11 @@ local function export()
                 },
             },
             {
+                -- Only the rune guard.
+                id = "Rotation manager - Blood DPS",
+                triggers = { [2] = { trigger = { custom = RUNE_HANDLER } } },
+            },
+            {
                 -- Same three markers as frost, on trigger 10 rather than 8.
                 id = "Rotation manager - unholy + SS builds",
                 load = { use_talent = false, talent = { single = 89, multi = { [89] = true } } },

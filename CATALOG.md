@@ -58,10 +58,10 @@ flagged by the scan. If you play one of these, please test it.
 | Marksmanship | [Marksman Hunter Wotlk 3.3.5 Next Action Guide](https://wago.io/upiUF8PVW) v1.0.0 | Ki Ra | 3.3.5a | 11 KB | untested | bare CLEU event registers nothing | `kira_mm` |
 | Marksmanship | [hunter MM rotation helper 3.3.5 WoTLK](https://wago.io/_mtlaHCqe) v1.0.0 | nispodzianka | 3.3.5a | none | untested | - | `nispodzianka_mm` |
 | Marksmanship | [Tednug / Rotation Helper](https://wago.io/9ppCPVChX) v1.0.2 | tednug | 3.3.5a | 18 KB | untested; made for Stormforge | - | `tednug_mm` |
-| Marksmanship | [Marksman Hunter - Wrath of the Lich King - Rotation Helper](https://wago.io/-hghndGZ2) v3.1.2-13 | Zwox | Wrath Classic | 4 KB | untested | reads UnitCastingInfo times by slot (one slot later here); reads GetSpellInfo cast time from slot 4 (slot 7 here) | `zwox_mm` |
+| Marksmanship | [Marksman Hunter - Wrath of the Lich King - Rotation Helper](https://wago.io/-hghndGZ2) v3.1.2-13 | Zwox | Wrath Classic | 4 KB | untested | reads CLEU args at Classic positions (3 earlier here) | `zwox_mm` |
 | Marksmanship, melee weave | [Tednug / Rotation Helper & Weave Assist](https://wago.io/GLhQRieL3) v1.0.2 | tednug | 3.3.5a | 18 KB | untested; made for Stormforge | - | `tednug_mm_weave` |
 | Survival | [[Hunter] Survival PvE 3.3.5 wotlk](https://wago.io/LYLG0_gXu) v1.0.1 | scrublama | 3.3.5a | 3 KB | untested | - | `scrublama_survival` |
-| Survival | [Survival Hunter - Wrath of the Lich King - Rotation Helper](https://wago.io/J7XQydyV3) v4.4.3-32 | Zwox | Wrath Classic | 6 KB | untested | reads UnitCastingInfo times by slot (one slot later here); reads GetSpellInfo cast time from slot 4 (slot 7 here) | `zwox_survival` |
+| Survival | [Survival Hunter - Wrath of the Lich King - Rotation Helper](https://wago.io/J7XQydyV3) v4.4.3-32 | Zwox | Wrath Classic | 6 KB | untested | reads CLEU args at Classic positions (3 earlier here) | `zwox_survival` |
 
 ## Mage
 
@@ -103,7 +103,7 @@ flagged by the scan. If you play one of these, please test it.
 | Spec | Guide | Uploaded by | Built for | Lua | Status | Checks | Key |
 |---|---|---|---|---|---|---|---|
 | Elemental | [3.3.5 ELEMENTAL SHAMAN (CUSTOM)](https://wago.io/C59_Spzpj) v2.0.0-2 | CFTC.Myrm | 3.3.5a | <1 KB | untested | - | `cftc_elemental` |
-| Elemental | [[Wotlk] Ian’s ele shaman rotation helper](https://wago.io/7gSWrOm8F) v1.0.5 | Ian Scaper | Wrath Classic | 4 KB | untested | reads GetSpellInfo cast time from slot 4 (slot 7 here) | `ian_elemental` |
+| Elemental | [[Wotlk] Ian’s ele shaman rotation helper](https://wago.io/7gSWrOm8F) v1.0.5 | Ian Scaper | Wrath Classic | 4 KB | untested | - | `ian_elemental` |
 | Enhancement | [Dora - Enhance Shaman Next Action](https://wago.io/dvfaXmRm8) v1.0.7 | Dora(Benediction) | Wrath Classic | 9 KB | untested | - | `dora_enhancement` |
 | Enhancement | [DoubtMyRotation - Enh Shaman Rotation Helper 3.3.5](https://wago.io/CSxCspAO8) v1.0.0 | idoubtmymentalhealth | 3.3.5a | 240 KB | untested | 239 KB of Lua to read | `doubtmyrotation_enhancement` |
 | Enhancement | [Soljara's Enhancement Rotation Helper for WotLK - BETA RELEASE](https://wago.io/LpU1FYKP-) v1.0.2 | Tibi | Wrath Classic | 14 KB | untested | - | `soljara_enhancement` |

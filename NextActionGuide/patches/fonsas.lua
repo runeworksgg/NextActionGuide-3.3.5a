@@ -396,6 +396,15 @@ local EDITS = {
         untalent(a)
     end,
 
+    -- Blood DPS has the same phantom-rune handler and can load (unlike 2H
+    -- unholy). Only the rune guard: its other defects are untested.
+    ["Rotation manager - Blood DPS"] = function(a)
+        a.triggers[2].trigger.custom = replace(a.triggers[2].trigger.custom,
+            'if event == "RUNE_POWER_UPDATE" and rune then',
+            'if event == "RUNE_POWER_UPDATE" and rune and aura_env.runes[rune] then',
+            "blood rune guard")
+    end,
+
     -- Deathbringer's Will and its heroic/off-set siblings. (issue 0008)
     ["DC/DV 2 2"] = function(a)
         local t = a.triggers[2].trigger

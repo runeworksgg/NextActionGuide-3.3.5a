@@ -10,7 +10,7 @@ NextActionGuide.add{
     built = "Wrath Classic",
     status = "untested",
     checks = "counts nameplates (needs awesome_wotlk); reads UnitAura by slot (rank shifts it); 79 KB of Lua to read",
-    patch = NAG_Classic.apply,
+    patch = NAG_Mirash.apply,
     icons = {
         [132275] = "Interface\\Icons\\Ability_Racial_Avatar",
         [132341] = "Interface\\Icons\\Ability_Warrior_DefensiveStance",

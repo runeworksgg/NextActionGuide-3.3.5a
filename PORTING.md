@@ -25,6 +25,8 @@ The WeakAuras line numbers are from
    custom triggers, `GetGlyphSocketInfo`'s rune icon as a FileDataID
    (`patches/classic.lua`), and numeric icons, `C_Timer`,
    `AuraUtil.FindAura`/`FindAuraByName`, `IsClassicEra` (`Shims.lua`).
+   Also `UnitCastingInfo`/`UnitChannelInfo` times and `GetSpellInfo` cast time
+   read by slot (`patches/classic.lua`).
 4. Anything else inside the aura's own data (trigger code, load options, events)
    goes in a `patch` function in `patches/<author>.lua`. Find each target by an
    exact string marker, and **assert that every marker matched exactly once**.
@@ -46,11 +48,12 @@ The WeakAuras line numbers are from
 - **`UnitCastingInfo` and `UnitChannelInfo` have `nameSubtext` in slot 2**,
   so every later field sits one slot further on. `select(5, …)` is the start
   time here, not the end time, and `select(4, …)` is the texture string, so
-  `/1000` throws. Found in `zwox_mm` and `zwox_survival`.
+  `/1000` throws. `patches/classic.lua` shifts `select(4|5, …)`; a longer
+  destructure still needs a hand port.
 - **`GetSpellInfo`'s cast time is slot 7**
   (`name, rank, icon, cost, isFunnel, powerType, castTime, …`), not slot 4.
-  `select(4, GetSpellInfo(id))` reads the mana cost. Found in `ian_elemental`,
-  `zwox_mm` and `zwox_survival`.
+  `select(4, GetSpellInfo(id))` reads the mana cost. `patches/classic.lua`
+  rewrites `select(4, …)` and `_, _, _, x = GetSpellInfo(…)` to slot 7.
 - **GUIDs are hex** (`0xF130…`), not `Creature-0-…-npcID-…`.
   `strsplit("-", UnitGUID(unit))` gives nil for the NPC ID. Found in
   `mirash_druid`.
@@ -77,7 +80,11 @@ The WeakAuras line numbers are from
   returns.
 - **`RUNE_POWER_UPDATE` fires for runes 7 and 8**, which are phantom slots.
   Guard any table indexed by rune.
+- **No `SpellQueueWindow` CVar.** `GetCVar("SpellQueueWindow")/1000` throws.
+  `patches/mirash.lua` reads it as 0.
 - **Missing APIs:** `C_Timer` (shimmed), `C_Map` (shimmed to return map 0),
+  `GetSpellPowerCost` (shimmed from `GetSpellInfo`), `WeakAuras.IsClassic`
+  (shimmed to `true`, like `IsClassicEra`),
   `GetHitModifier` (shimmed to 0), `IsInGroup`, `C_Spell`, `C_UnitAuras`,
   `ItemLocation`, and `boss1`–`boss5` unit tokens. `WeakAuras.IsClassicEra()`
   is shimmed to `true`, because Classic code uses it to mean "this client has

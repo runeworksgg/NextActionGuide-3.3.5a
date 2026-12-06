@@ -83,6 +83,22 @@ if WeakAuras and not WeakAuras.IsClassicEra then
     WeakAuras.IsClassicEra = function() return true end
 end
 
+if WeakAuras and not WeakAuras.IsClassic then
+    -- Same question, older name: Mirash's druid asks it before adding boss1-5
+    -- to its time-to-die scan.
+    WeakAuras.IsClassic = function() return true end
+end
+
+if not GetSpellPowerCost then
+    -- Legion API; WasPerfect's feral reads GetSpellPowerCost(id)[1].cost.
+    -- Here the cost is GetSpellInfo's slot 4 and the power type its slot 6.
+    function GetSpellPowerCost(spell)
+        local name, _, _, cost, _, powerType = GetSpellInfo(spell)
+        if not name then return {} end
+        return { { type = powerType, cost = cost, minCost = cost } }
+    end
+end
+
 if not C_Map then
     -- The unholy rotation compares GetBestMapForUnit("player") to 1423 in ten
     -- places, and every one of them is the author's own test-zone switch: it

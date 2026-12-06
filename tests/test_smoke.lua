@@ -35,9 +35,9 @@ local KNOWN = {
     bq_shadow = "event ENCOUNTER_END never fires; event ENCOUNTER_START never fires",
     -- guarded `GetSpellHitModifier and ...`: harmless
     doubtmyrotation_enhancement = "undefined GetSpellHitModifier",
-    -- trigger:3 is runes[7] in the Blood DPS and 2H unholy (Outdated) managers: patches/fonsas.lua
-    -- guards the phantom rune only in frost and unholy. pesDrop is the author's typo.
-    fonsas_dk = "error trigger:3: attempt to index a nil value (field '?') (x2); event ENCOUNTER_END never fires; event ENCOUNTER_START never fires; event PLAYER_AURAS_CHANGED never fires; event fonsas_BP2 never fires; event fonsas_DC3 never fires; event fonsas_UA_solo never fires; undefined pesDrop",
+    -- trigger:3 is runes[7] in the 2H unholy (Outdated) manager, which ships use_never and
+    -- cannot load, so patches/fonsas.lua leaves it alone. pesDrop is the author's typo.
+    fonsas_dk = "error trigger:3: attempt to index a nil value (field '?'); event ENCOUNTER_END never fires; event ENCOUNTER_START never fires; event PLAYER_AURAS_CHANGED never fires; event fonsas_BP2 never fires; event fonsas_DC3 never fires; event fonsas_UA_solo never fires; undefined pesDrop",
     jiw_warlock = "event ENCOUNTER_END never fires; event ENCOUNTER_START never fires",
     -- bare CLEU (CATALOG); "UNIT" is a stray token in the events list
     kira_balance = "bare CLEU; event UNIT never fires",
@@ -45,19 +45,15 @@ local KNOWN = {
     kira_fury = "bare CLEU; event UNIT never fires",
     kira_mm = "bare CLEU; event UNIT never fires",
     kira_unholy = "bare CLEU; event UNIT never fires",
-    -- mirash_*: GetCVar("SpellQueueWindow")/1000 every frame, and this client has no such CVar
-    mirash_dk = "error trigger:5: attempt to perform arithmetic on a nil value (x39)",
-    -- the druid's init also calls WeakAuras.IsClassic(), which the backport does not have
-    mirash_druid = "error init:7: attempt to call a nil value (field 'IsClassic'); error trigger:5: attempt to perform arithmetic on a nil value (x21); undefined WeakAuras.IsClassic",
-    mirash_warrior = "error trigger:5: attempt to perform arithmetic on a nil value (x60)",
     -- nothing in the guide sends TP_ROT_RANGE
     tednug_mm = "event TP_ROT_RANGE never fires",
     tednug_mm_weave = "event TP_ROT_RANGE never fires",
-    -- GetSpellPowerCost is Legion+; `o` is a typo for 0
-    wasperfect_feral = "error init:122: attempt to call a nil value (global 'GetSpellPowerCost') (x2); undefined GetSpellPowerCost; undefined o",
-    -- select(5, UnitCastingInfo())/1000 reads the texture here (CATALOG)
-    zwox_mm = "error customDuration:11: attempt to div a 'string' with a 'number'; error trigger:15: attempt to perform arithmetic on a nil value (field 'expT0')",
-    zwox_survival = "error customDuration:11: attempt to div a 'string' with a 'number'; error trigger:15: attempt to perform arithmetic on a nil value (field 'expT0')",
+    -- `o` is the author's typo for 0, in the AoE icon's customIcon: it shows the default icon
+    wasperfect_feral = "undefined o",
+    -- UNIT_SPELLCAST_DELAYED before any START leaves expT0 nil. The slot reads are fixed by
+    -- patches/classic.lua; the CLEU and cast-event argument reads still need a hand port.
+    zwox_mm = "error trigger:15: attempt to perform arithmetic on a nil value (field 'expT0')",
+    zwox_survival = "error trigger:15: attempt to perform arithmetic on a nil value (field 'expT0')",
 }
 
 local verbose, only = false, nil

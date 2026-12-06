@@ -52,11 +52,26 @@ function NAG_335_GlyphSocketInfo(i)
     return enabled, kind, spell, RUNE_FILE[n] or icon
 end
 
--- Every string in the aura, code or not: the name only ever appears in code.
+-- Positional reads that 3.3.5a shifts (PORTING.md, client differences):
+-- UnitCastingInfo/UnitChannelInfo have nameSubtext in slot 2, so Classic's
+-- start/end times (4, 5) are 5, 6 here; GetSpellInfo's cast time is slot 7, not 4.
+-- ponytail: only the select(n, ...) and `_, _, _, x =` forms seen in shipped
+-- guides; a longer destructure still needs a hand port.
+local function slots(v)
+    v = v:gsub("select%(%s*([45])%s*,%s*(Unit%a+Info)%(", function(n, f)
+        if f ~= "UnitCastingInfo" and f ~= "UnitChannelInfo" then return nil end
+        return "select(" .. (n + 1) .. ", " .. f .. "("
+    end)
+    v = v:gsub("select%(%s*4%s*,%s*GetSpellInfo%(", "select(7, GetSpellInfo(")
+    v = v:gsub("_%s*,%s*_%s*,%s*_%s*,%s*([%a_][%w_]*)%s*=%s*GetSpellInfo%(", "_, _, _, _, _, _, %1 = GetSpellInfo(")
+    return v
+end
+
+-- Every string in the aura, code or not: the names only ever appear in code.
 local function glyphs(t)
     for k, v in pairs(t) do
         if type(v) == "string" then
-            t[k] = (v:gsub("GetGlyphSocketInfo%(", "NAG_335_GlyphSocketInfo("))
+            t[k] = slots((v:gsub("GetGlyphSocketInfo%(", "NAG_335_GlyphSocketInfo(")))
         elseif type(v) == "table" then
             glyphs(v)
         end

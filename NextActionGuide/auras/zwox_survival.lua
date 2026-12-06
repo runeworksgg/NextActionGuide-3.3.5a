@@ -9,7 +9,7 @@ NextActionGuide.add{
     source = "https://wago.io/J7XQydyV3 v4.4.3-32",
     built = "Wrath Classic",
     status = "untested",
-    checks = "reads UnitCastingInfo times by slot (one slot later here); reads GetSpellInfo cast time from slot 4 (slot 7 here)",
+    checks = "reads CLEU args at Classic positions (3 earlier here)",
     patch = NAG_Classic.apply,
     icons = {
         [135726] = "Interface\\Icons\\RACIAL_ORC_BERSERKERSTRENGTH",

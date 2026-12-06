@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: Next Action Guide 3.3.5a
 ## Notes: A catalog of next-action rotation WeakAuras for 3.3.5a, with the shims they need. /nagimport
-## Version: 1.3.0
+## Version: 1.3.1
 ## Dependencies: WeakAuras
 ## SavedVariables: NextActionGuideLog
 
@@ -12,6 +12,7 @@ Probe.lua
 patches\fonsas.lua
 patches\talents.lua
 patches\classic.lua
+patches\mirash.lua
 auras\fonsas_dk.lua
 auras\kira_unholy.lua
 auras\kira_fury.lua

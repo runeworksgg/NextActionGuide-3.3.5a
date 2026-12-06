@@ -10,7 +10,7 @@ NextActionGuide.add{
     built = "Wrath Classic",
     status = "untested",
     checks = "counts nameplates (needs awesome_wotlk); parses Classic GUIDs (hex here); 60 KB of Lua to read",
-    patch = NAG_Classic.apply,
+    patch = NAG_Mirash.apply,
     icons = {
         [132145] = "Interface\\Icons\\Ability_Druid_TreeofLife",
         [134206] = "Interface\\Icons\\INV_Misc_Herb_Felblossom",

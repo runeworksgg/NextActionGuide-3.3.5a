@@ -10,7 +10,7 @@ NextActionGuide.add{
     built = "Wrath Classic",
     status = "untested",
     checks = "counts nameplates (needs awesome_wotlk); 50 KB of Lua to read",
-    patch = NAG_Classic.apply,
+    patch = NAG_Mirash.apply,
     icons = {
         [132336] = "Interface\\Icons\\Ability_Warrior_Challange",
         [136119] = "Interface\\Icons\\Spell_Shadow_AnimateDead",

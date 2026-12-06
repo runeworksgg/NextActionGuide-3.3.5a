@@ -81,5 +81,22 @@ assert(select(4, NAG_335_GlyphSocketInfo(1)) == 237635, "Rune-12 is FileDataID 2
 assert(select(3, NAG_335_GlyphSocketInfo(1)) == 58647, "the spell ID stays")
 assert(select(4, NAG_335_GlyphSocketInfo(2)) == "Interface\\Spellbook\\Other", "an unknown texture passes through")
 
+-- Slot reads 3.3.5a shifts: cast info by one, GetSpellInfo's cast time to 7.
+local s = { d = { id = "S", actions = { init = { custom = table.concat({
+    'local e = select(5,UnitCastingInfo("player"))/1000',
+    "local b = select(4, UnitChannelInfo('player'))",
+    "local t = select(4, GetSpellInfo(60043))",
+    "local _, _, _, castTime = GetSpellInfo(id)",
+    "local n = select(4, UnitAura('player', 1))",
+}, "\n") } } } }
+NAG_Classic.apply(s, { class = "SHAMAN" })
+assert(s.d.actions.init.custom == table.concat({
+    'local e = select(6, UnitCastingInfo("player"))/1000',
+    "local b = select(5, UnitChannelInfo('player'))",
+    "local t = select(7, GetSpellInfo(60043))",
+    "local _, _, _, _, _, _, castTime = GetSpellInfo(id)",
+    "local n = select(4, UnitAura('player', 1))",
+}, "\n"), s.d.actions.init.custom)
+
 print("ok: classic patch clears exact cooldown IDs, renames the missing events, "
     .. "and renumbers talent gates")
