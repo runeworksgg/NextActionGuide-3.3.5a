@@ -23,7 +23,7 @@ for p in files:
     assert g.decode(g.encode(data)) == data, f"{p.stem}: encode does not round-trip"
 print(f"ok: {len(files)} guides decode and re-encode")
 
-# The scan flags the Classic API traps from docs/handoff/2026-11-21-01-classic-api-traps.md.
+# The scan flags the Classic API traps listed in PORTING.md.
 code = lambda s: [{"custom": "function() " + s + " end"}]
 assert "UnitCastingInfo" in g.scan(code('return select(5,UnitCastingInfo("player"))'), "classic", None)
 assert "GetSpellInfo" in g.scan(code("local t = select(4, GetSpellInfo(1))"), "classic", None)

@@ -43,6 +43,17 @@ The WeakAuras line numbers are from
   always reads as expired, and the rotation loops its refresh forever. Fix it
   with a *local* wrapper prepended to the aura's init. A global override would
   break every other addon on the client.
+- **`UnitCastingInfo` and `UnitChannelInfo` have `nameSubtext` in slot 2**,
+  so every later field sits one slot further on. `select(5, …)` is the start
+  time here, not the end time, and `select(4, …)` is the texture string, so
+  `/1000` throws. Found in `zwox_mm` and `zwox_survival`.
+- **`GetSpellInfo`'s cast time is slot 7**
+  (`name, rank, icon, cost, isFunnel, powerType, castTime, …`), not slot 4.
+  `select(4, GetSpellInfo(id))` reads the mana cost. Found in `ian_elemental`,
+  `zwox_mm` and `zwox_survival`.
+- **GUIDs are hex** (`0xF130…`), not `Creature-0-…-npcID-…`.
+  `strsplit("-", UnitGUID(unit))` gives nil for the NPC ID. Found in
+  `mirash_druid`.
 - **`UNIT_SPELLCAST_SUCCEEDED` carries no spell ID.** It sends
   `(unit, spellName, rank, lineID)`, not `(unit, castGUID, spellID)`. Code
   that reads `a3` as a spell ID compares `"Rank 4"` to a number forever.
