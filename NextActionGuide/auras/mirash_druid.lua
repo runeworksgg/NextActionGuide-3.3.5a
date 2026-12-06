@@ -9,7 +9,7 @@ NextActionGuide.add{
     source = "https://wago.io/-3osu0r0s v1.2.9-31",
     built = "Wrath Classic",
     status = "untested",
-    checks = "counts nameplates (needs awesome_wotlk); 60 KB of Lua to read",
+    checks = "counts nameplates (needs awesome_wotlk); parses Classic GUIDs (hex here); 60 KB of Lua to read",
     patch = NAG_Classic.apply,
     icons = {
         [132145] = "Interface\\Icons\\Ability_Druid_TreeofLife",

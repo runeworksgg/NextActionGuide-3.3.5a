@@ -9,7 +9,7 @@ NextActionGuide.add{
     source = "https://wago.io/7gSWrOm8F v1.0.5",
     built = "Wrath Classic",
     status = "untested",
-    checks = "",
+    checks = "reads GetSpellInfo cast time from slot 4 (slot 7 here)",
     patch = NAG_Classic.apply,
     icons = {
         [135829] = "Interface\\Icons\\Spell_Fire_TotemOfWrath",

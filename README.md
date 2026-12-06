@@ -15,6 +15,11 @@ person has actually seen in game, and most entries say `untested`. Fonsas'
 frost DK is signed off on a dummy, and Ki Ra's unholy is reported working on
 Warmane.
 
+**Not sure which to pick?** The catalog's
+[Start here](CATALOG.md#start-here) list has the guides most likely to work:
+little or no custom Lua and nothing flagged by the scan. Guides with a lot of
+Lua, or with a known break in *Checks*, are riskier.
+
 **Patches welcome.** Only frost DK has been tested here. If a guide suggests the wrong spell, throws
 an error, or just works, open an issue or a pull request: a status update, a
 fix in `patches/`, or a better guide for your spec. [CONTRIBUTING.md](CONTRIBUTING.md)
