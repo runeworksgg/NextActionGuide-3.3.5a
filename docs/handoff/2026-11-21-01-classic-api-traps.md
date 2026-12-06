@@ -6,14 +6,14 @@ The user asked what Wrath Classic (3.4.x) changed that matters when running its
 guides on 3.3.5a. The answer is mostly in the repo already: read
 [PORTING.md](../../PORTING.md) (the trap list) and
 [NextActionGuide/patches/classic.lua](../../NextActionGuide/patches/classic.lua)
-(the automatic fixes). Talent renumbering landed in commit `64e6a3c`.
+(the automatic fixes). Talent renumbering is handled by `patches/talents.lua`.
 
 This session decoded all 29 guides with `built = "Wrath Classic"` and searched
 their custom Lua for API differences that neither PORTING.md nor the patch
 covers. The findings are below.
 
 **Status, 2026-11-21:** the missing haste APIs are shimmed and seen in game
-(`bbe72cb`, see the end of this file). The confirmed silent breaks below are
+(see the end of this file). The confirmed silent breaks below are
 ticketed as `docs/issues/0003-classic-api-guide-patches.md`: per-guide
 patches, `scan()` checks and PORTING.md entries. Nothing else from this file
 has been acted on.
@@ -36,7 +36,7 @@ guide.
 ## Unverified
 
 - `GetMeleeHaste` (`fonsas_dk`), `GetRangedHaste` (`zwox_mm`, `zwox_survival`)
-  and `UnitSpellHaste` (`zwox_feral_tank`) may not exist on 3.3.5a. Ask the user
+  and `UnitSpellHaste` (`zwox_feral_tank`) may not exist on 3.3.5a. Ask a tester
   to run `/run print(GetMeleeHaste, GetRangedHaste, UnitSpellHaste)` in game.
   The Fonsas guide is signed off on a dummy, so check `patches/fonsas.lua` for
   how it handles `GetMeleeHaste`.
@@ -87,7 +87,7 @@ pattern. `tools/extract.py <wago id>` also dumps every snippet to `lua/`.
 
 - `tdd`: for each per-guide patch, write the failing marker test first
   (`tests/test_importpatch.lua` is the model).
-- `diagnose`: if the user reports a guide misbehaving in game after these
+- `diagnose`: if a tester reports a guide misbehaving in game after these
   fixes.
 - `code-review`: on the patch diff before committing.
 

@@ -64,7 +64,7 @@ the same client. Reuse what it found rather than rediscovering it:
 
 wowsims' WotLK sim models Wrath Classic (3.4.x), not 3.3.5a. Most spell IDs
 are shared, but not all: Classic renumbered talents (handled for guides in
-`64e6a3c`, see PORTING.md) and added or reworked spells. So Spell.dbc says
+`patches/talents.lua`, see PORTING.md) and added or reworked spells. So Spell.dbc says
 what a guide *means* on this client, and the resolved ID must then be one
 wowsims knows.
 

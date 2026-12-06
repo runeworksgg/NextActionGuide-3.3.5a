@@ -13,7 +13,12 @@ scan found.
 Most guides have not been run by anyone on this project. **Status** is what a
 person has actually seen in game, and most entries say `untested`. Fonsas'
 frost DK is signed off on a dummy, and Ki Ra's unholy is reported working on
-Warmane. If you test one, update its status (see *Adding a guide*).
+Warmane.
+
+**Patches welcome.** Only frost DK has been tested here. If a guide suggests the wrong spell, throws
+an error, or just works, open an issue or a pull request: a status update, a
+fix in `patches/`, or a better guide for your spec. [CONTRIBUTING.md](CONTRIBUTING.md)
+and [TESTING.md](TESTING.md) show how.
 
 Guides come in two kinds:
 

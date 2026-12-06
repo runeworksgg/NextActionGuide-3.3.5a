@@ -2,21 +2,19 @@
 
 ## Where things stand
 
-Commits on `master` (not pushed, no remote configured):
+What exists:
 
-- `40c0bd0` — `add_guide.py --file` (add a guide from a local `!WA:2!` string,
+- `add_guide.py --file` (add a guide from a local `!WA:2!` string,
   offline decoder), `CONTRIBUTING.md`, PR template, `tests/test_decode.py`.
-- `64e6a3c` — not from this session: a parallel session's talent-gate
-  renumbering (`patches/talents.lua`, `tools/talent_map.lua`). It also removed
-  the "N talent gates" scan from `add_guide.py`.
-- `117e0c0` — `encode()` in `tools/add_guide.py`, `tools/wa.py`
+- Talent-gate renumbering (`patches/talents.lua`, `tools/talent_map.lua`).
+- `encode()` in `tools/add_guide.py`, `tools/wa.py`
   (`new`, `from-apl`, `to-apl`, `decode`, `encode`), `tools/engine.lua`,
   `tests/test_wa.py`, CONTRIBUTING sections 4 (wowsims) and 5 (Claude).
-- `bbe72cb` — haste shims in `Shims.lua` (addon 1.2.1).
-- `602e8bf` — `wa.py sim`, engine without `pcall`, sequences keep their
+- Haste shims in `Shims.lua` (addon 1.2.1).
+- `wa.py sim`, engine without `pcall`, sequences keep their
   first step. Later sections of this file cover both.
 
-Read the commit messages and `CONTRIBUTING.md` sections 3–5 for the design;
+Read `CONTRIBUTING.md` sections 3–5 for the design;
 the module docstring of `tools/wa.py` and the header of `tools/engine.lua`
 for usage.
 
@@ -184,7 +182,7 @@ and the dimmed icon):
 
 - `run` — if a way to drive the client or the sim UI appears; otherwise ask
   the owner to test in game (the share is how files get there).
-- `diagnose` — when the user reports in-game behaviour of a generated guide.
+- `diagnose` — when a tester reports in-game behaviour of a generated guide.
 - `tdd` — for the name→ID resolver; pin it with a test in `tests/test_wa.py`.
 - `code-review` — over the wowsims tooling commits before publishing the repo.
 - `ponytail:ponytail` — already active; keep diffs small.
