@@ -126,6 +126,7 @@ lua tests/test_classic.lua
 lua tests/test_importpatch.lua
 lua tests/test_timer.lua
 lua tests/test_log.lua
+lua tests/test_smoke.lua
 python3 tests/test_decode.py
 python3 tests/test_wa.py
 ```
@@ -134,6 +135,13 @@ Plain Lua 5.1 or later and Python 3, with no dependencies. `test_import.lua` fai
 guide is missing from the `.toc`, if two guides share a key, if a guide names a
 patch that does not exist (Lua would quietly import it unpatched), or if an
 icon table is malformed.
+
+`test_smoke.lua` runs every guide's custom Lua, patched as `/nagimport`
+installs it, in a fake 3.3.5a client, and prints per guide the Lua errors,
+undefined globals and events that never fire here. It catches a guide that
+throws or is half-dead, not one that gives bad advice. Today's findings are
+pinned in its `KNOWN` table, so the test fails when any guide's line changes.
+`-v` names the auras, and `lua tests/test_smoke.lua <key>` runs one guide.
 
 ## Credits
 

@@ -49,19 +49,26 @@ def lua(o):
     if isinstance(o, str): return "\"" + esc(o) + "\""
     if isinstance(o, list): return "{" + ",".join(lua(v) for v in o) + "}"
     return "{" + ",".join("[" + lua(k) + "]=" + lua(v) for k, v in o.items()) + "}"
-sys.stdout.write("return " + lua(decode(read_string(sys.argv[1]))))
+sys.stdout.write("return {" + ",".join("[" + lua(k) + "]=" + lua(decode(read_string(k))) for k in sys.argv[1:]) + "}")
 ]]
+
+-- guide key -> decoded export, for every key given, in one python run
+function H.decode(...)
+    local py = os.tmpname()
+    assert(io.open(py, "w")):write(PY):close()
+    local keys = {}
+    for i, k in ipairs({ ... }) do keys[i] = ("%q"):format(k) end
+    local p = io.popen(("cd %q && python3 %q %s"):format(ROOT, py, table.concat(keys, " ")))
+    local src = p:read("a")
+    p:close()
+    os.remove(py)
+    return assert(load(src, "=decode", "t", {}))()
+end
 
 local manager
 function H.manager()
     if manager then return manager end
-    local py = os.tmpname()
-    assert(io.open(py, "w")):write(PY):close()
-    local p = io.popen(("cd %q && python3 %q fonsas_dk"):format(ROOT, py))
-    local src = p:read("a")
-    p:close()
-    os.remove(py)
-    local data = assert(load(src, "=fonsas_dk", "t", {}))()
+    local data = H.decode("fonsas_dk").fonsas_dk
     dofile(ROOT .. "/NextActionGuide/patches/fonsas.lua")
     data = NAG_ImportPatch.apply(data)
     for _, a in ipairs(data.c) do
